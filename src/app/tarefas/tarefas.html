@@ -1,0 +1,20 @@
+<h1>Painel de tarefas - Angular Conf 2026</h1>
+
+<form [formGroup]="tarefaForm" (ngSubmit)="adicionarTarefa()">
+  <label for="titulo">Nova tarefa</label>
+  <input id="titulo" type="text" formControlName="titulo" />
+
+  @if (tarefaForm.controls.titulo.invalid && tarefaForm.controls.titulo.touched) {
+    <p>A tarefa é obrigatória.</p>
+  }
+
+  <button type="submit" [disabled]="tarefaForm.invalid">Salvar</button>
+</form>
+
+<ul>
+  @for (tarefa of tarefas; track tarefa.id) {
+    <li>{{ tarefa.titulo }}</li>
+  } @empty {
+    <li>Nenhuma tarefa cadastrada.</li>
+  }
+</ul>
