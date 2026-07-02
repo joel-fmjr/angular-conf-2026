@@ -1,1 +1,10 @@
-<p>checkout works!</p>
+<h1>Checkout Angular Conf 2026</h1>
+
+<app-ticket-item
+  [evento]="'Angular Conf 2026 VIP'"
+  [(qtd)]="qtd"
+  (solicitouCancelamento)="atualizarStatusCancelamento()"
+></app-ticket-item>
+
+<p>{{ mensagemStatus() }}</p>
+<p>Total: R$ {{ qtd() * 150 }}</p>
