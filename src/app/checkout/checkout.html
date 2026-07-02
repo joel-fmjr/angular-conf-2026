@@ -1,10 +1,27 @@
 <h1>Checkout Angular Conf 2026</h1>
 
-<app-ticket-item
-  [evento]="'Angular Conf 2026 VIP'"
-  [(qtd)]="qtd"
-  (solicitouCancelamento)="atualizarStatusCancelamento()"
-></app-ticket-item>
+@for (ingresso of ingressos(); track ingresso.id) {
+  <app-card [titulo]="ingresso.nome">
+    <p>Data: {{ ingresso.data | date: 'dd/MM/yyyy' }}</p>
+    <p>Preco: {{ ingresso.preco | currency: 'BRL':'symbol':'1.2-2':'pt-BR' }}</p>
+    <p>Beneficios: {{ ingresso.descricao | resumo:60 }}</p>
 
-<p>{{ mensagemStatus() }}</p>
-<p>Total: R$ {{ qtd() * 150 }}</p>
+    @switch (ingresso.tipo) {
+      @case ('VIP') {
+        <p>Acesso Total</p>
+      }
+      @case ('MEIA') {
+        <p>Obrigatório carteirinha</p>
+      }
+      @default {
+        <p>Acesso Padrão</p>
+      }
+    }
+  </app-card>
+} @empty {
+  <p>Seu carrinho está vazio</p>
+}
+
+@if (ingressos().length > 2) {
+  <p>Você ganhou um brinde!</p>
+}
