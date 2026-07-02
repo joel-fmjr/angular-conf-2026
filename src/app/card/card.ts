@@ -4,6 +4,7 @@ import { Component, input } from '@angular/core';
   selector: 'app-card',
   imports: [],
   templateUrl: './card.html',
+  styleUrl: './card.css',
 })
 export class CardComponent {
   titulo = input.required<string>();
