@@ -1,10 +1,21 @@
 <h1>Checkout Angular Conf 2026</h1>
 
 @for (ingresso of ingressos(); track ingresso.id) {
-  <app-card [titulo]="ingresso.nome">
+  <app-card
+    [titulo]="ingresso.nome"
+    [class]="{ 'ingresso-destaque': ingresso.tipo === 'VIP' }"
+  >
     <p>Data: {{ ingresso.data | date: 'dd/MM/yyyy' }}</p>
     <p>Preco: {{ ingresso.preco | currency: 'BRL':'symbol':'1.2-2':'pt-BR' }}</p>
     <p>Beneficios: {{ ingresso.descricao | resumo:60 }}</p>
+
+    <div class="barra-lotacao">
+      <div
+        class="barra-lotacao-preenchimento"
+        [style.width.%]="ingresso.lotePercentual"
+        [style.background-color]="ingresso.lotePercentual < 20 ? 'red' : 'green'"
+      ></div>
+    </div>
 
     @switch (ingresso.tipo) {
       @case ('VIP') {

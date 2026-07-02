@@ -1,0 +1,19 @@
+app-card.ingresso-destaque {
+  border-color: goldenrod;
+  background: #fffbe6;
+}
+
+app-card {
+  --titulo-cor: purple;
+}
+
+.barra-lotacao {
+  height: 8px;
+  background: #eee;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.barra-lotacao-preenchimento {
+  height: 100%;
+}

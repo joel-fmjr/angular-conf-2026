@@ -13,6 +13,7 @@ type Ingresso = {
   preco: number;
   descricao: string;
   quantidade: number;
+  lotePercentual: number;
 };
 
 @Component({
@@ -32,6 +33,7 @@ export class CheckoutComponent {
       descricao:
         'Acesso prioritario, kit exclusivo, area premium, networking com palestrantes e entrada em todas as trilhas do evento.',
       quantidade: 1,
+      lotePercentual: 15,
     },
     {
       id: 2,
@@ -42,6 +44,7 @@ export class CheckoutComponent {
       descricao:
         'Acesso ao evento principal, palestras tecnicas, area de expositores e certificado de participacao.',
       quantidade: 1,
+      lotePercentual: 65,
     },
     {
       id: 3,
@@ -52,6 +55,7 @@ export class CheckoutComponent {
       descricao:
         'Beneficio estudantil com acesso ao evento, conteudo completo do dia e necessidade de comprovacao valida na entrada.',
       quantidade: 1,
+      lotePercentual: 40,
     },
   ]);
 

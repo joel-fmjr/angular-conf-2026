@@ -5,3 +5,7 @@
   border: 1px solid #ccc;
   border-radius: 8px;
 }
+
+h2 {
+  color: var(--titulo-cor, #1a1a1a);
+}
