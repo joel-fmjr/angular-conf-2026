@@ -3,6 +3,7 @@
 <ul>
   @for (palestrante of palestrantes(); track palestrante.id) {
     <li>
+      <img [src]="palestrante.foto" [alt]="palestrante.nome" width="80" height="80" />
       <h2>{{ palestrante.nome }}</h2>
       <p>{{ palestrante.cargo }} - {{ palestrante.empresa }}</p>
       <p>{{ palestrante.temaPalestra }}</p>
