@@ -1,0 +1,16 @@
+<h1>Palestrantes - Angular Conf 2026</h1>
+
+<ul>
+  @for (palestrante of palestrantes(); track palestrante.id) {
+    <li>
+      <h2>{{ palestrante.nome }}</h2>
+      <p>{{ palestrante.cargo }} - {{ palestrante.empresa }}</p>
+      <p>{{ palestrante.temaPalestra }}</p>
+      <p>{{ palestrante.trilha }} - {{ palestrante.nivel }}</p>
+      <p>Dia {{ palestrante.dia }} - {{ palestrante.horario }}</p>
+      <p>{{ palestrante.bio }}</p>
+    </li>
+  } @empty {
+    <li>Nenhum palestrante encontrado.</li>
+  }
+</ul>
