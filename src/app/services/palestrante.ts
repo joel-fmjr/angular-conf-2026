@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, catchError, map, of, tap } from 'rxjs';
 
 export interface Palestrante {
   id: number;
@@ -24,6 +24,14 @@ export class PalestranteService {
   private apiUrl = 'http://localhost:3001/api/palestrantes';
 
   buscarPalestrantes(): Observable<Palestrante[]> {
-    return this.http.get<Palestrante[]>(this.apiUrl);
+    return this.http.get<Palestrante[]>(this.apiUrl).pipe(
+      tap((palestrantes) =>
+        console.log(`${palestrantes.length} palestrantes recebidos da API.`),
+      ),
+      map((palestrantes) =>
+        palestrantes.filter((palestrante) => palestrante.empresa === 'Nubank'),
+      ),
+      catchError(() => of([])),
+    );
   }
 }

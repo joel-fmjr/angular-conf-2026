@@ -1,5 +1,5 @@
-import { Component, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Palestrante, PalestranteService } from '../services/palestrante';
 
 @Component({
@@ -7,10 +7,18 @@ import { Palestrante, PalestranteService } from '../services/palestrante';
   imports: [],
   templateUrl: './palestrantes.html',
 })
-export class PalestrantesComponent {
+export class PalestrantesComponent implements OnInit {
   private palestranteService = inject(PalestranteService);
+  private destroyRef = inject(DestroyRef);
 
-  palestrantes = toSignal(this.palestranteService.buscarPalestrantes(), {
-    initialValue: [] as Palestrante[],
-  });
+  palestrantes = signal<Palestrante[]>([]);
+
+  ngOnInit(): void {
+    this.palestranteService
+      .buscarPalestrantes()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((palestrantes) => {
+        this.palestrantes.set(palestrantes);
+      });
+  }
 }
