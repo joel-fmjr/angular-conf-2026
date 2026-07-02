@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { Dashboard } from './pages/dashboard/dashboard';
 import { DetalheIngresso } from './pages/detalhe-ingresso/detalhe-ingresso';
 import { NaoEncontrado } from './pages/nao-encontrado/nao-encontrado';
+import { TarefasComponent } from './tarefas/tarefas';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -10,6 +11,11 @@ export const routes: Routes = [
     path: 'ingresso/:id',
     component: DetalheIngresso,
     title: 'Detalhes do ingresso',
+  },
+  {
+    path: 'tarefas',
+    component: TarefasComponent,
+    title: 'Tarefas | Angular Conf 2026',
   },
   { path: '**', component: NaoEncontrado, title: 'Página não encontrada' },
 ];
