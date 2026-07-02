@@ -1,5 +1,14 @@
 <h1>Palestrantes - Angular Conf 2026</h1>
 
+<label for="pesquisa-nome">Pesquisar por nome</label>
+<input
+  id="pesquisa-nome"
+  type="text"
+  [value]="termoBusca()"
+  (input)="atualizarBusca($event)"
+  placeholder="Digite o nome do palestrante"
+/>
+
 <ul>
   @for (palestrante of palestrantes(); track palestrante.id) {
     <li>

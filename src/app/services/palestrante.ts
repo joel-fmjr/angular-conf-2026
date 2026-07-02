@@ -34,4 +34,23 @@ export class PalestranteService {
       catchError(() => of([])),
     );
   }
+
+  buscarPalestrantesPorNome(termo: string): Observable<Palestrante[]> {
+    const termoLimpo = termo.trim();
+    const url = termoLimpo
+      ? `${this.apiUrl}?campo=nome&valor=${encodeURIComponent(termoLimpo)}`
+      : this.apiUrl;
+
+    return this.http.get<Palestrante[]>(url).pipe(
+      tap((palestrantes) =>
+        console.log(
+          `${palestrantes.length} palestrantes encontrados para "${termoLimpo}".`,
+        ),
+      ),
+      catchError((erro) => {
+        console.error('Erro ao buscar palestrantes por nome.', erro);
+        return of([]);
+      }),
+    );
+  }
 }
