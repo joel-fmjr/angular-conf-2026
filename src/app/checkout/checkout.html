@@ -34,6 +34,8 @@
       <span>{{ ingresso.quantidade }}</span>
       <button type="button" (click)="aumentarQuantidade(ingresso.id)">+</button>
     </div>
+
+    <a [routerLink]="['/ingresso', ingresso.id]">Ver detalhes</a>
   </app-card>
 } @empty {
   <p>Seu carrinho está vazio</p>

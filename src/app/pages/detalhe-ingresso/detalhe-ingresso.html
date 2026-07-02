@@ -1,0 +1,14 @@
+@if (ingresso()) {
+  <article>
+    <h1>{{ ingresso()?.nome }}</h1>
+    <p>Tipo: {{ ingresso()?.tipo }}</p>
+    <p>Data: {{ ingresso()?.data | date: 'dd/MM/yyyy' }}</p>
+    <p>Preco: {{ ingresso()?.preco | currency: 'BRL':'symbol':'1.2-2':'pt-BR' }}</p>
+    <p>Beneficios: {{ ingresso()?.descricao }}</p>
+    <p>Quantidade no carrinho: {{ ingresso()?.quantidade }}</p>
+    <p>Lote: {{ ingresso()?.lotePercentual }}%</p>
+    <a routerLink="/home">Voltar para o carrinho</a>
+  </article>
+} @else {
+  <p>Ingresso não encontrado</p>
+}

@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { CheckoutComponent } from './checkout/checkout';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [CheckoutComponent],
+  imports: [RouterLink, RouterOutlet],
   templateUrl: './app.html',
 })
 export class App {}
