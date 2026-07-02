@@ -1,10 +1,9 @@
 import { Component } from '@angular/core';
-import { TarefasComponent } from './tarefas/tarefas';
+import { CheckoutComponent } from './checkout/checkout';
 
 @Component({
   selector: 'app-root',
-  imports: [TarefasComponent],
+  imports: [CheckoutComponent],
   templateUrl: './app.html',
 })
-export class App {
-}
+export class App {}
