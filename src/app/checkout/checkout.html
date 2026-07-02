@@ -17,11 +17,17 @@
         <p>Acesso Padrão</p>
       }
     }
+
+    <div>
+      <button type="button" (click)="diminuirQuantidade(ingresso.id)">-</button>
+      <span>{{ ingresso.quantidade }}</span>
+      <button type="button" (click)="aumentarQuantidade(ingresso.id)">+</button>
+    </div>
   </app-card>
 } @empty {
   <p>Seu carrinho está vazio</p>
 }
 
-@if (ingressos().length > 2) {
+@if (quantidadeTotal() > 2) {
   <p>Você ganhou um brinde!</p>
 }
