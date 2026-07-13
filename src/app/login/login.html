@@ -1,0 +1,21 @@
+<h1>Login - Angular Conf 2026</h1>
+
+<form [formGroup]="loginForm" (ngSubmit)="entrar()">
+  <label for="email">E-mail</label>
+  <input id="email" type="email" formControlName="email" />
+  @if (loginForm.controls.email.invalid && loginForm.controls.email.touched) {
+    <p>Informe um e-mail válido.</p>
+  }
+
+  <label for="senha">Senha</label>
+  <input id="senha" type="password" formControlName="senha" />
+  @if (loginForm.controls.senha.invalid && loginForm.controls.senha.touched) {
+    <p>A senha é obrigatória.</p>
+  }
+
+  <button type="submit" [disabled]="loginForm.invalid">Entrar</button>
+
+  @if (erro()) {
+    <p>{{ erro() }}</p>
+  }
+</form>

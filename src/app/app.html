@@ -2,6 +2,12 @@
   <a routerLink="/home">Início</a>
   <a routerLink="/tarefas">Tarefas</a>
   <a routerLink="/palestrantes">Palestrantes</a>
+
+  @if (estaAutenticado()) {
+    <button type="button" (click)="sair()">Sair</button>
+  } @else {
+    <a routerLink="/login">Login</a>
+  }
 </nav>
 
 <router-outlet />

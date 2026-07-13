@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { AuthService } from './services/auth';
 
 @Component({
   selector: 'app-root',
@@ -7,4 +8,14 @@ import { RouterLink, RouterOutlet } from '@angular/router';
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class App {}
+export class App {
+  private authService = inject(AuthService);
+  private router = inject(Router);
+
+  estaAutenticado = this.authService.estaAutenticado;
+
+  sair(): void {
+    this.authService.logout();
+    this.router.navigateByUrl('/login');
+  }
+}
